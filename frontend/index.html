@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEC 61131-3 ST 代码静态分析工具</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="icon">🛡️</span>
+                    IEC 61131-3 ST 代码静态分析工具
+                </h1>
+                <div class="subtitle">基于 CodeBERT 的工业控制代码安全分析</div>
+            </div>
+            <div class="header-actions">
+                <button id="sampleBtn" class="btn btn-secondary">
+                    <span>📋</span> 加载示例
+                </button>
+                <button id="clearBtn" class="btn btn-secondary">
+                    <span>🗑️</span> 清空
+                </button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="editor-section">
+                <div class="section-header">
+                    <h2>📝 代码编辑器</h2>
+                    <div class="file-info">
+                        <input type="text" id="filename" value="program.st" class="filename-input">
+                    </div>
+                </div>
+                <div class="editor-container">
+                    <div class="line-numbers" id="lineNumbers"></div>
+                    <textarea id="codeEditor" class="code-editor" spellcheck="false"
+                        placeholder="请在此输入或粘贴 IEC 61131-3 ST 代码..."></textarea>
+                    <div class="highlight-layer" id="highlightLayer"></div>
+                </div>
+                <div class="editor-controls">
+                    <div class="analyze-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="enableRules" checked>
+                            <span>规则检测</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="enableML" checked>
+                            <span>AI 辅助检测</span>
+                        </label>
+                    </div>
+                    <button id="analyzeBtn" class="btn btn-primary btn-large">
+                        <span class="btn-icon">🔍</span>
+                        <span>开始分析</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div class="section-header">
+                    <h2>📊 分析结果</h2>
+                    <div class="stats-summary" id="statsSummary">
+                        <span class="stat-item">等待分析...</span>
+                    </div>
+                </div>
+
+                <div class="severity-filters">
+                    <button class="filter-btn active" data-severity="all">全部</button>
+                    <button class="filter-btn critical" data-severity="critical">严重</button>
+                    <button class="filter-btn high" data-severity="high">高</button>
+                    <button class="filter-btn medium" data-severity="medium">中</button>
+                    <button class="filter-btn low" data-severity="low">低</button>
+                </div>
+
+                <div class="issues-list" id="issuesList">
+                    <div class="empty-state">
+                        <div class="empty-icon">📋</div>
+                        <p>点击"开始分析"按钮进行代码检测</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="vulnerability-reference">
+            <h3>📖 支持检测的漏洞类型</h3>
+            <div class="vuln-grid" id="vulnGrid"></div>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>正在分析代码...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
